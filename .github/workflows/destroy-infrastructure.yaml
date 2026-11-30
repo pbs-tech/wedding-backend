@@ -30,14 +30,14 @@ jobs:
           cat kics/results.json
 
       - name: configure aws credentials
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5
         with:
           role-to-assume: ${{ secrets.AWS_IAC_ROLE }}
           role-session-name: GitHub_to_AWS_via_FederatedOIDC
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Applying infrastructure 🚀
-        uses: pulumi/actions@96c7761824268174e0d2a4e8c7d75671eebd24a7
+        uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551
         with:
           command: destroy
           stack-name: dev
